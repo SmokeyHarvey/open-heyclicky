@@ -1,0 +1,10 @@
+name: An idea
+description: Something Open HeyClicky should do, or do better.
+labels: [idea]
+body:
+  - type: textarea
+    attributes:
+      label: The idea
+      description: What you would circle, what you would ask, and what you would want to see.
+    validations:
+      required: true

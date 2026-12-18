@@ -1,0 +1,25 @@
+name: Something went wrong
+description: The layer, the server, the page or the engine did not do what it should.
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Where
+      placeholder: Mac layer, browser page, terminal, phone
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Which AI
+      placeholder: Claude Code, Codex, OpenAI key, Anthropic key
+  - type: textarea
+    attributes:
+      label: Log
+      description: The last lines of ~/.heyclicky/layer.log or the terminal output. Remove anything private first.
+      render: text

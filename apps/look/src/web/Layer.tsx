@@ -4,6 +4,11 @@ import { listen } from "@tauri-apps/api/event";
 import { LookController, LookSession, type ExplainRequest, type LookMode, type LookRegion } from "@heyclicky/look-engine";
 import { LookLayer } from "@heyclicky/look-engine/react";
 import { getJson, hearOnServer, logLine, serverCaller, serverModelMaker, serverPictureMaker, serverReferences, type Status } from "./api";
+import { sampleCaller } from "./sample";
+
+/// ?sample=board or ?sample=3d: a ready-made answer instead of the AI, for
+/// trying the layer and for its self-test.
+const sampled = sampleCaller(new URLSearchParams(window.location.search).get("sample") ?? "");
 import { canRecord, Recorder, Speaker } from "./voice";
 
 /// The page inside the Mac app's see-through window. The app (Rust) says
@@ -51,12 +56,12 @@ export function Layer() {
   const session = useMemo(
     () =>
       new LookSession({
-        model: serverCaller,
+        model: sampled ?? serverCaller,
         emit: controller.emit,
         library: { baseUrl: "/models/" },
-        makePicture: status?.pictures ? serverPictureMaker : undefined,
-        makeModel: status?.models ? serverModelMaker : undefined,
-        findReferences: serverReferences,
+        makePicture: !sampled && status?.pictures ? serverPictureMaker : undefined,
+        makeModel: !sampled && status?.models ? serverModelMaker : undefined,
+        findReferences: sampled ? undefined : serverReferences,
         say: voiceOn ? (text, signal) => speaker.say(text, signal) : undefined,
         screen: screen.current,
         log,

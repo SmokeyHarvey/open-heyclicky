@@ -36,5 +36,39 @@
     "typescript": "~5.8.3",
     "vite": "^6.3.5",
     "vitest": "^3.2.4"
+  },
+  "keywords": [
+    "ai",
+    "screen",
+    "explainer",
+    "explanation",
+    "3d",
+    "three.js",
+    "visual-learning",
+    "tutor",
+    "macos",
+    "screen-assistant",
+    "llm",
+    "claude",
+    "openai",
+    "gpt",
+    "vision",
+    "education",
+    "overlay",
+    "circle-to-ask",
+    "voice",
+    "react",
+    "typescript",
+    "tauri",
+    "cli",
+    "server"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SmokeyHarvey/open-heyclicky.git"
+  },
+  "homepage": "https://github.com/SmokeyHarvey/open-heyclicky#readme",
+  "bugs": {
+    "url": "https://github.com/SmokeyHarvey/open-heyclicky/issues"
   }
 }

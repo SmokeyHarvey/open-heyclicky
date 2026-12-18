@@ -449,7 +449,9 @@ fn demo_if_asked(app: &AppHandle) {
     let first = lines.next().unwrap_or("").trim().to_string();
     let question = lines.collect::<Vec<_>>().join(" ").trim().to_string();
     let nums: Vec<f64> = first.split(',').filter_map(|n| n.trim().parse().ok()).collect();
-    let topic = first == "topic";
+    // "sample board" or "sample 3d": a ready-made answer, no AI (the page
+    // was opened with that sample, see run()).
+    let topic = first == "topic" || first.starts_with("sample ");
     if (nums.len() != 4 && !topic) || question.is_empty() {
         return;
     }
@@ -554,7 +556,12 @@ pub fn run() {
         .setup(move |app| {
             // A background app: no Dock icon, never the active app.
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
-            let url = format!("{}/layer.html", server_url().trim_end_matches('/'));
+            // A self-test asking for a ready-made sample opens the page with it.
+            let sample = std::fs::read_to_string(home().join("look-demo.txt")).ok().and_then(|t| t.lines().next().and_then(|l| l.trim().strip_prefix("sample ")).map(|k| k.trim().to_string()));
+            let url = match sample {
+                Some(k) if k == "board" || k == "3d" => format!("{}/layer.html?sample={k}", server_url().trim_end_matches('/')),
+                _ => format!("{}/layer.html", server_url().trim_end_matches('/')),
+            };
             let window = tauri::WebviewWindowBuilder::new(app, LABEL, tauri::WebviewUrl::External(url.parse().expect("the server address is a URL")))
                 .title("Open HeyClicky")
                 .accept_first_mouse(true)
