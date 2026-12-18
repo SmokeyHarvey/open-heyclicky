@@ -17,13 +17,19 @@
 </p>
 
 <p align="center">
-  <img src="docs/watch-on-screen.jpg" width="900" alt="A watch dial drawn in 3D over a notes window on a Mac, each hand labelled, a pointer on the second hand, and the spoken sentence as a subtitle.">
+  <img src="docs/jet-engine-on-screen.jpg" width="900" alt="A turbofan jet engine cut open in 3D over a notes window on a Mac: fan, compressor, combustor, turbine and nozzle labelled, hot air leaving as arrows.">
 </p>
 
-<p align="center"><sub>On a Mac, over a notes app: "How does a watch show the time?" The layer drew the dial, lit up each hand as it was named, and said the explanation. This is the bundled sample answer, so you can see it without an AI: see Develop below.</sub></p>
+<p align="center"><sub>On a Mac, over a notes app: "How does a jet engine work?" The AI wrote the scene, the layer drew it, cut it open, lit up each part as it was named and said the explanation. Planned in 22 seconds, spoken in 65.</sub></p>
 
 <p align="center">
-  <img src="docs/watch-builds.gif" width="700" alt="The same explanation building up over a few seconds: the dial, then the hour and minute hands, then the second hand.">
+  <img src="docs/black-hole-on-screen.jpg" width="900" alt="A star torn apart by a black hole, drawn in 3D over a notes window: the black hole, its accretion disk, the gas stream and the star labelled, with the spoken sentence as a subtitle.">
+</p>
+
+<p align="center"><sub>"What happens to a star that falls into a black hole in space?" The AI looked at a picture of its own first scene, saw the star was out of frame, and redrew it before speaking.</sub></p>
+
+<p align="center">
+  <img src="docs/jet-engine-builds.gif" width="700" alt="The jet engine explanation building up: the whole engine first, then cut open part by part as each one is named.">
 </p>
 
 ## What it is
