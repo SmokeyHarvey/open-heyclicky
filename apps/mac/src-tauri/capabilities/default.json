@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The on-screen layer page, served by the heyclicky server on this computer.",
+  "windows": ["look"],
+  "remote": { "urls": ["http://localhost:*", "http://127.0.0.1:*"] },
+  "permissions": ["core:default", "allow-look-picture", "allow-look-card-rect", "allow-look-board", "allow-look-keys", "allow-look-close", "allow-look-log"]
+}

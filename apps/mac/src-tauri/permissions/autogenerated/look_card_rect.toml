@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-look-card-rect"
+description = "Enables the look_card_rect command without any pre-configured scope."
+commands.allow = ["look_card_rect"]
+
+[[permission]]
+identifier = "deny-look-card-rect"
+description = "Denies the look_card_rect command without any pre-configured scope."
+commands.deny = ["look_card_rect"]

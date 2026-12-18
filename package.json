@@ -1,0 +1,20 @@
+{
+  "name": "open-heyclicky",
+  "private": true,
+  "description": "Circle part of your screen or a photo, ask, and get an explanation drawn over it.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "npm start -w heyclicky --",
+    "setup": "npm start -w heyclicky -- setup",
+    "doctor": "npm start -w heyclicky -- doctor",
+    "dev": "npm run dev -w heyclicky",
+    "build": "npm run build -w @heyclicky/look-engine && npm run build -w heyclicky",
+    "test": "npm test -w @heyclicky/look-engine && npm test -w heyclicky",
+    "typecheck": "npm run typecheck -w @heyclicky/look-engine && npm run typecheck -w heyclicky"
+  }
+}

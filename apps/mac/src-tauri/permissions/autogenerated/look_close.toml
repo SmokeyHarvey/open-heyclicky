@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-look-close"
+description = "Enables the look_close command without any pre-configured scope."
+commands.allow = ["look_close"]
+
+[[permission]]
+identifier = "deny-look-close"
+description = "Denies the look_close command without any pre-configured scope."
+commands.deny = ["look_close"]

@@ -1,0 +1,57 @@
+{
+  "name": "@heyclicky/look-engine",
+  "version": "0.1.0",
+  "description": "Open HeyClicky's engine: the prompts, the drawing plan, model callers, the explain flow, the 3D model library and the React renderers.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./look.css": "./dist/look.css",
+    "./kit.js": "./src/render/kit.js",
+    "./draco/*": "./draco/*"
+  },
+  "files": [
+    "dist",
+    "draco",
+    "src/render/kit.js"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "three": "^0.179.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^18.3.23",
+    "@types/three": "^0.179.0",
+    "react": "^18.3.1",
+    "three": "^0.179.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}

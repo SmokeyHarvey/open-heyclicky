@@ -1,0 +1,9 @@
+/* The on-screen layer: a clear page the size of the screen, in the Mac
+   app's see-through window. Only the drawing and the question box show. */
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+#root { position: fixed; inset: 0; }
+.ask { position: fixed; z-index: 40; width: 380px; padding: 10px 10px 8px; border-radius: 12px; background: rgba(28, 28, 30, 0.94); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); color: #f3f3f3; }
+.ask input { box-sizing: border-box; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #555; background: #1c1c1e; color: #f3f3f3; font: 14px -apple-system, BlinkMacSystemFont, sans-serif; outline: none; }
+.ask input:focus { border-color: #346FEE; box-shadow: 0 0 0 2px rgba(52, 111, 238, 0.35); }
+.ask small { display: block; margin-top: 6px; color: #b5b5b5; font-size: 11.5px; }
+.ask.is-busy input { opacity: 0.6; }

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+*.log
+.vite/
+coverage/
+# Keys and local settings never go in the repository.
+.env
+.env.*
+# The Mac app's Rust build.
+target/
+
+# The Mac layer: its Rust build, the assembled app bundle and the generated schemas.
+apps/mac/src-tauri/target/
+apps/mac/src-tauri/gen/
+apps/mac/dist/

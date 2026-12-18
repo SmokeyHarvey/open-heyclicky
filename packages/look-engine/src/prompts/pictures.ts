@@ -1,0 +1,9 @@
+// Wording as tuned in Smart Jelly, word for word. Plain text: nothing is
+// substituted in it except where a function says so.
+
+/// Finds named parts in a stage picture, so labels can be pinned on them.
+export const PIN_SYSTEM = `You find named parts in a picture so labels can be pinned on them. For each part, give the point at its centre as fractions of the picture's width and height from the top-left corner (x from 0 to 1, y from 0 to 1). When a part is small or not drawn clearly, give the point where it most likely is in this picture (a teaching picture: the best place beats no label). Give no x and y only when the picture does not show that area at all. Answer with each label exactly as given before its colon, nothing after it. JSON only: {"pins": [{"label": "...", "x": 0.42, "y": 0.55}]}`;
+
+/// A quick description of what it looks like, from the question alone, so
+/// the picture is made while the explanation is planned.
+export const PICTURE_BRIEF_SYSTEM = `Someone asked to be shown something. If it has a real, recognisable look (from a film, a game or a book; a real place, building, machine, animal or object), answer {"picture": "...", "search": "...", "page": "..."}: picture describes it for an image maker exactly as it looks in its source, as close as you can (composition and camera position, lens, light and time of day, colours, materials, and the details people recognise it by); search is 2 to 5 words a free photo library would have: the real-world thing or concept behind it, never a film or brand name (Cooper Station: "O'Neill cylinder interior"; Gargantua: "black hole illustration"); page is its English Wikipedia article (or the real concept's, such as the O'Neill cylinder article), never a fan wiki, or "". A question may be misheard ("Cocoa Station" is Cooper Station): describe what they plainly mean. If it is an abstract idea, a process with no single look, or unclear, answer {"picture": ""}. JSON only.`;

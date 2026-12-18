@@ -1,0 +1,72 @@
+/* The page around the layer: plain cards in the system font, the sky
+   action colour for the main button. The layer itself keeps look.css. */
+:root {
+  --ink: #1f2328;
+  --muted: #5d6670;
+  --line: #dfe2e6;
+  --page: #f4f5f7;
+  --card: #ffffff;
+  --action: #346fee;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", sans-serif; }
+.demo { max-width: 760px; margin: 0 auto; padding: 32px 16px 120px; display: flex; flex-direction: column; gap: 16px; }
+.demo-top h1 { margin: 0 0 4px; font-size: 26px; font-weight: 650; }
+.demo-top p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.demo-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.demo-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.demo-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.demo-input { flex: 1 1 220px; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; color: var(--ink); background: #fff; }
+.demo-input:focus { outline: 2px solid var(--action); outline-offset: -1px; border-color: transparent; }
+.demo-button { height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--action); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.demo-button:disabled { opacity: .6; cursor: default; }
+.demo-button.is-quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+.demo-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.demo-note { margin: 0; font-size: 14px; color: #b42318; }
+.demo-drop { position: relative; min-height: 240px; border: 2px dashed var(--line); border-radius: 14px; background: var(--card); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.demo-drop.is-over { border-color: var(--action); background: rgba(52, 111, 238, .06); }
+.demo-drop.has-picture { border-style: solid; flex-direction: column; gap: 12px; }
+.demo-drop-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--muted); font-size: 14px; cursor: pointer; }
+.demo-drop-empty b { color: var(--ink); font-size: 16px; }
+.demo-drop-empty input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.demo-picture { display: block; max-width: 100%; max-height: 60vh; border-radius: 8px; }
+.demo-remove { align-self: center; }
+/* The layer covers the window like an overlay over a screen; only its
+   board takes the mouse, so the page stays usable around it. */
+.look-layer { pointer-events: none; z-index: 10; }
+
+/* The app around the layer: the same cards, plus the picture screen. */
+.set-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.app-start { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.app-photo { position: relative; display: inline-flex; align-items: center; overflow: hidden; }
+.app-photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.app-mic { touch-action: none; user-select: none; -webkit-user-select: none; }
+.app-mic.is-on { border-color: var(--action); color: var(--action); }
+
+/* A frozen screen or a photo fills the window, its shape kept; the mouse
+   or a finger circles on it. */
+.app-pic { position: fixed; inset: 0; background: #000; overflow: hidden; }
+.app-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.app-surface { position: absolute; inset: 0; cursor: crosshair; touch-action: none; }
+.app-bar { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(760px, calc(100vw - 32px)); z-index: 20; box-shadow: 0 12px 34px rgba(0, 0, 0, .35); }
+
+/* Settings: choices, saved keys and the switch. */
+.set-choices { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; }
+.set-choice { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.set-choice input { accent-color: var(--action); margin-top: 3px; }
+.set-choice span { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.set-choice b { font-weight: 550; }
+.set-choice small { color: var(--muted); font-size: 13px; }
+.set-choice.is-off { opacity: .55; cursor: default; }
+.set-key { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.set-saved { display: inline-flex; align-items: center; height: 40px; color: var(--muted); font-size: 15px; }
+.set-switch-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.set-switch-row p { margin: 4px 0 0; }
+.set-switch { flex: none; width: 46px; height: 28px; border-radius: 14px; border: 0; background: #c9ced6; padding: 3px; cursor: pointer; display: flex; transition: background .15s; }
+.set-switch span { width: 22px; height: 22px; border-radius: 11px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .15s; }
+.set-switch.is-on { background: var(--action); }
+.set-switch.is-on span { transform: translateX(18px); }
+.set-switch:disabled { opacity: .55; cursor: default; }
+.set-pair p { margin: 6px 0 0; font-size: 15px; }
+.set-code { font-size: 22px; letter-spacing: .12em; }
